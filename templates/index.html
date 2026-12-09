@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Support Agent Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>AI Support Agent Dashboard</h1>
+        <p>Research, Drafting, Review and CRM Workflow</p>
+    </header>
+
+    <main class="container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="card">
+            <h2>1. Upload Customer CSV</h2>
+            <form action="{{ url_for('upload_csv') }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+                <input type="file" name="file" accept=".csv" required>
+                <button type="submit">Upload CSV</button>
+            </form>
+            <p>Maximum file size: 2 MB | Maximum records: 10</p>
+        </section>
+
+        <section class="card">
+            <h2>2. Cost Monitoring</h2>
+            <p>Current Cost: {{ session_cost }} / {{ max_cost }}</p>
+        </section>
+
+        <section class="card">
+            <h2>3. Review Drafts</h2>
+
+            {% if drafts %}
+                {% for draft in drafts %}
+                    <div class="draft">
+                        <h3>{{ draft.customer_name }}</h3>
+                        <p><strong>Email:</strong> {{ draft.email }}</p>
+                        <p><strong>Issue:</strong> {{ draft.issue }}</p>
+                        <p><strong>Research:</strong> {{ draft.research }}</p>
+
+                        <h4>Draft Response</h4>
+                        <pre>{{ draft.draft }}</pre>
+
+                        <p><strong>Status:</strong> {{ draft.status }}</p>
+
+                        {% if draft.status == "PENDING" %}
+                            <form action="{{ url_for('approve_draft', draft_id=draft.id) }}"
+                                  method="POST">
+                                <button type="submit">Approve Draft</button>
+                            </form>
+
+                            <form action="{{ url_for('reject_draft', draft_id=draft.id) }}"
+                                  method="POST">
+                                <button type="submit" class="reject">
+                                    Reject Draft
+                                </button>
+                            </form>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No drafts available. Upload a CSV to begin.</p>
+            {% endif %}
+        </section>
+
+        <section class="card">
+            <h2>4. CRM and Audit Trail</h2>
+            <a href="{{ url_for('crm') }}">View CRM Entries</a>
+            <br><br>
+            <a href="{{ url_for('audit') }}">View Audit Trail</a>
+        </section>
+
+        <section class="card">
+            <h2>5. Demo Controls</h2>
+            <form action="{{ url_for('reset_demo') }}" method="POST">
+                <button type="submit" class="reject">Reset Demo</button>
+            </form>
+        </section>
+
+    </main>
+
+</body>
+</html>

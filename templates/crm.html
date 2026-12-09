@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Entries</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>CRM Customer Entries</h1>
+        <p>Approved customer records</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>CRM Records</h2>
+
+            {% if entries %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Summary</th>
+                            <th>Created At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for entry in entries %}
+                        <tr>
+                            <td>{{ entry.id }}</td>
+                            <td>{{ entry.customer_name }}</td>
+                            <td>{{ entry.email }}</td>
+                            <td>{{ entry.summary }}</td>
+                            <td>{{ entry.created_at }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No CRM entries available.</p>
+            {% endif %}
+
+            <a href="{{ url_for('index') }}">Back to Dashboard</a>
+        </section>
+    </main>
+
+</body>
+</html>

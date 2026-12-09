@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Trail</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>System Audit Trail</h1>
+        <p>Track all agent activities and security events</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Activity Logs</h2>
+
+            {% if logs %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event ID</th>
+                            <th>Action</th>
+                            <th>Details</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for log in logs %}
+                        <tr>
+                            <td>{{ log.id }}</td>
+                            <td>{{ log.action }}</td>
+                            <td>{{ log.details }}</td>
+                            <td>{{ log.timestamp }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No audit activities recorded yet.</p>
+            {% endif %}
+
+            <a href="{{ url_for('index') }}">Back to Dashboard</a>
+        </section>
+    </main>
+
+</body>
+</html>
